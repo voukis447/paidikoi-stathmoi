@@ -4,7 +4,10 @@ import { getPriceId, getStripe, TRIAL_DAYS } from "@/lib/stripe";
 export async function POST(request: NextRequest) {
   if (!process.env.STRIPE_SECRET_KEY) {
     return NextResponse.json(
-      { error: "Stripe is not configured" },
+      {
+        error: "Stripe is not configured yet",
+        code: "stripe_not_configured",
+      },
       { status: 503 },
     );
   }
@@ -14,7 +17,23 @@ export async function POST(request: NextRequest) {
     !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   ) {
     return NextResponse.json(
-      { error: "Auth is not configured" },
+      {
+        error: "Auth is not configured yet",
+        code: "supabase_not_configured",
+      },
+      { status: 503 },
+    );
+  }
+
+  if (
+    !process.env.STRIPE_PRICE_MONTHLY?.trim() ||
+    !process.env.STRIPE_PRICE_YEARLY?.trim()
+  ) {
+    return NextResponse.json(
+      {
+        error: "Stripe price ids are not configured",
+        code: "stripe_price_missing",
+      },
       { status: 503 },
     );
   }

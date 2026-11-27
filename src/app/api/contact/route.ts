@@ -80,27 +80,22 @@ export async function POST(request: NextRequest) {
     }
   }
 
+  // Soft-fail without Resend: message is accepted (and optionally logged above).
   if (!process.env.RESEND_API_KEY) {
-    // Local/demo: accept without sending
-    if (DEMO_CENTRES.some((c) => c.id === data.centreId)) {
-      console.info("[demo contact]", {
-        to: data.centreEmail,
-        from: data.parentName,
-        phone: data.phone,
-      });
-      return NextResponse.json({ ok: true, demo: true });
-    }
-    return NextResponse.json(
-      { error: "Email service not configured" },
-      { status: 503 },
-    );
+    console.info("[contact] RESEND_API_KEY unset — accepting without email", {
+      centreId: data.centreId,
+      demo: DEMO_CENTRES.some((c) => c.id === data.centreId),
+    });
+    return NextResponse.json({ ok: true, emailed: false });
   }
 
   try {
     const resend = getResend();
+    const notify = process.env.CONTACT_NOTIFY_EMAIL?.trim();
     await resend.emails.send({
       from: getContactFromEmail(),
       to: data.centreEmail,
+      ...(notify ? { bcc: notify } : {}),
       subject: `Νέο μήνυμα γονέα / Parent message — ${data.centreName}`,
       text: [
         `Centre: ${data.centreName}`,
@@ -113,9 +108,10 @@ export async function POST(request: NextRequest) {
         "Sent via Παιδικοί Σταθμοί Κύπρου. Do not reply with child personal data in this thread if avoidable.",
       ].join("\n"),
     });
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, emailed: true });
   } catch (err) {
     console.error(err);
-    return NextResponse.json({ error: "send_failed" }, { status: 500 });
+    // DB/log already attempted; treat email failure as soft so parents are not blocked.
+    return NextResponse.json({ ok: true, emailed: false });
   }
 }

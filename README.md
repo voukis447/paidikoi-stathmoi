@@ -22,6 +22,21 @@ npm run dev
 
 Άνοιξε [http://localhost:3000/el](http://localhost:3000/el).
 
+## Production (Vercel `paidikoi-stathmoi-1ir6`)
+
+Live: https://paidikoi-stathmoi-1ir6.vercel.app/el  
+
+Already set: `NEXT_PUBLIC_APP_URL`, `USE_DEMO_DATA=true`, `CONTACT_FROM_EMAIL`, `CONTACT_NOTIFY_EMAIL`.  
+Contact form soft-fails without Resend (`emailed: false`). Stripe/Checkout returns `503 stripe_not_configured` until keys exist. Domain left for later.
+
+### Connect (dashboard)
+
+1. **Supabase** — Marketplace → connect to this project → set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` → run `supabase/migrations/001_schema.sql` → set `USE_DEMO_DATA=false` → redeploy  
+2. **Resend** — connect → `RESEND_API_KEY` (keep `CONTACT_FROM_EMAIL` until custom domain)  
+3. **Stripe** — connect → Prices €14.90/mo + €150/yr → `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`, `STRIPE_WEBHOOK_SECRET`  
+   Webhook: `https://paidikoi-stathmoi-1ir6.vercel.app/api/stripe/webhook`  
+   Events: `checkout.session.completed`, `customer.subscription.created|updated|deleted`
+
 ## Τι χρειάζομαι από εσένα (API keys)
 
 | Μεταβλητή | Πού | Γιατί |
@@ -36,6 +51,7 @@ npm run dev
 | `STRIPE_PRICE_YEARLY` | Stripe Price ID για 150€/έτος | Ετήσια συνδρομή |
 | `RESEND_API_KEY` | Resend dashboard | Email στη φόρμα |
 | `CONTACT_FROM_EMAIL` | verified domain στο Resend | Από ποιον στέλνονται τα emails |
+| `CONTACT_NOTIFY_EMAIL` | το email σου | Προαιρετικό BCC |
 | `NEXT_PUBLIC_APP_URL` | το public URL σου | Redirects / absolute links |
 
 ### Stripe setup (μία φορά)

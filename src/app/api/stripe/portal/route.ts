@@ -4,7 +4,10 @@ import { getStripe } from "@/lib/stripe";
 export async function POST(request: NextRequest) {
   if (!process.env.STRIPE_SECRET_KEY) {
     return NextResponse.json(
-      { error: "Stripe is not configured" },
+      {
+        error: "Stripe is not configured yet",
+        code: "stripe_not_configured",
+      },
       { status: 503 },
     );
   }
