@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "title": "Cyprus Daycare Centres",
+    "description": "Find a daycare in Cyprus with price, free spots and daily meals. Contact the centre directly."
+  },
+  "nav": {
+    "home": "Home",
+    "pricing": "Pricing for centres",
+    "terms": "Terms",
+    "login": "Centre login",
+    "panel": "Panel",
+    "logout": "Log out"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "home": {
+    "brand": "Cyprus Daycare Centres",
+    "headline": "Find a centre with clear prices, spots and meals",
+    "sub": "Contact the centre directly — no parent account needed.",
+    "results": "{count} centres",
+    "noResults": "No centres match these filters."
+  },
+  "filters": {
+    "city": "City",
+    "allCities": "All cities",
+    "ageGroup": "Age group",
+    "agePlaceholder": "e.g. 6 months, 2 years",
+    "onlyAvailable": "Only with free spots",
+    "sort": "Sort",
+    "sortPrice": "Cheapest first",
+    "sortSpots": "Most free spots"
+  },
+  "cities": {
+    "nicosia": "Nicosia",
+    "limassol": "Limassol",
+    "larnaca": "Larnaca",
+    "paphos": "Paphos",
+    "paralimni": "Paralimni",
+    "ayia_napa": "Ayia Napa"
+  },
+  "card": {
+    "perMonth": "€/month",
+    "hours": "Hours",
+    "age": "Ages",
+    "spotsAvailable": "{count} free spots",
+    "spotsFull": "No free spots available",
+    "food": "Today's meals",
+    "contact": "Contact",
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "food": {
+    "title": "Meals — {name}",
+    "today": "Today",
+    "week": "Week",
+    "breakfast": "Breakfast",
+    "snackMorning": "Morning snack",
+    "lunch": "Lunch",
+    "snackAfternoon": "Afternoon snack",
+    "drinks": "Drinks",
+    "cookedOnSite": "Cooked at the centre",
+    "catering": "Ready meals from catering",
+    "allergyNote": "For allergies or special diets, ask the centre directly.",
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday"
+    },
+    "close": "Close"
+  },
+  "contact": {
+    "title": "Contact {name}",
+    "parentName": "Parent name",
+    "phone": "Phone",
+    "message": "Message",
+    "send": "Send",
+    "sending": "Sending…",
+    "success": "Your message was sent to the centre.",
+    "error": "Something went wrong. Try again or call the centre.",
+    "rateLimited": "Too many requests. Please wait and try again.",
+    "warning": "Do not write children's names or any child details. This app never asks for or stores child data.",
+    "privacyNote": "The message is emailed to the centre and is not stored permanently in the database."
+  },
+  "pricing": {
+    "title": "Subscription for daycare centres",
+    "subtitle": "Appear on the public list with an active subscription or trial.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "monthlyPrice": "€14.90 / month",
+    "yearlyPrice": "€150 / year",
+    "saveBadge": "Save 16%",
+    "saveDetail": "Instead of €178.80 per year (12 × €14.90), you pay €150 — save €28.80 (~€12.50/month).",
+    "trial": "14-day free trial",
+    "trialDetail": "The first charge happens after 14 days.",
+    "cta": "Start free trial",
+    "featuresTitle": "What's included",
+    "features": [
+      "Listing on the public directory",
+      "Update price, spots and menus",
+      "Parent contact form",
+      "Billing managed via Stripe"
+    ]
+  },
+  "auth": {
+    "loginTitle": "Centre login",
+    "registerTitle": "Centre registration",
+    "email": "Email",
+    "password": "Password",
+    "login": "Log in",
+    "register": "Register",
+    "noAccount": "New centre?",
+    "hasAccount": "Already have an account?",
+    "centreName": "Centre name"
+  },
+  "panel": {
+    "title": "Centre panel",
+    "profile": "Profile",
+    "menu": "Menu",
+    "subscription": "Subscription",
+    "save": "Save",
+    "saved": "Saved",
+    "spots": "Free spots",
+    "increase": "+1",
+    "decrease": "-1",
+    "name": "Name",
+    "city": "City",
+    "price": "Price €/month",
+    "ageEl": "Age group (EL)",
+    "ageEn": "Age group (EN)",
+    "hours": "Hours",
+    "phone": "Phone",
+    "email": "Email",
+    "foodSource": "Food source",
+    "cookedOnSite": "Cooked at the centre",
+    "catering": "Catering",
+    "notVisible": "Your centre is not shown publicly without an active subscription or trial.",
+    "deleteAccount": "Delete account",
+    "deleteConfirmLabel": "Type DELETE to confirm",
+    "deleteConfirmWord": "DELETE",
+    "deleteWarning": "This cancels the Stripe subscription and permanently deletes all centre data.",
+    "deleteCancel": "Cancel",
+    "deleteProceed": "Permanently delete",
+    "subStatus": "Subscription status",
+    "nextBilling": "Next billing date",
+    "manageBilling": "Manage billing (Stripe)",
+    "status": {
+      "trialing": "Trial",
+      "active": "Active",
+      "past_due": "Past due",
+      "canceled": "Canceled",
+      "incomplete": "Incomplete",
+      "unpaid": "Unpaid",
+      "none": "No subscription"
+    }
+  },
+  "terms": {
+    "title": "Terms and conditions",
+    "updated": "Last updated: November 2025"
+  },
+  "gdpr": {
+    "title": "Personal data protection",
+    "noChildData": "This app never asks for or stores any child details (name, age, photo, allergies, etc.).",
+    "parentCentreOnly": "Only the parent and the centre communicate.",
+    "messages": "Contact form messages are sent by email and are not stored permanently. Any temporary logs are deleted after 30 days."
+  },
+  "footer": {
+    "rights": "© {year} Cyprus Daycare Centres",
+    "terms": "Terms and conditions",
+    "privacy": "Privacy"
+  }
+}

@@ -1,0 +1,121 @@
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { rateLimit } from "@/lib/rate-limit";
+import { getContactFromEmail, getResend } from "@/lib/resend";
+import { DEMO_CENTRES } from "@/lib/demo-data";
+
+const schema = z.object({
+  centreId: z.string().min(1).max(80),
+  centreName: z.string().min(1).max(120),
+  centreEmail: z.string().email(),
+  parentName: z.string().trim().min(2).max(80),
+  phone: z.string().trim().min(5).max(30),
+  message: z.string().trim().min(5).max(2000),
+  website: z.string().optional(), // honeypot
+});
+
+const CHILD_HINT =
+  /\b(παιδί|παιδιού|παιδιών|γιος|κόρη|αγόρι|κορίτσι|αλλεργ|child|son|daughter|boy|girl|allerg)/i;
+
+export async function POST(request: NextRequest) {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    "unknown";
+
+  const limited = rateLimit(`contact:${ip}`, 5, 15 * 60 * 1000);
+  if (!limited.ok) {
+    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "invalid_json" }, { status: 400 });
+  }
+
+  const parsed = schema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "validation_error" }, { status: 400 });
+  }
+
+  const data = parsed.data;
+
+  // Honeypot filled => pretend success
+  if (data.website && data.website.trim().length > 0) {
+    return NextResponse.json({ ok: true });
+  }
+
+  if (CHILD_HINT.test(data.message) || CHILD_HINT.test(data.parentName)) {
+    return NextResponse.json(
+      {
+        error:
+          "Please do not include children's names or details in the message.",
+      },
+      { status: 400 },
+    );
+  }
+
+  // Optional ephemeral log (auto-expire via DB job / retention)
+  if (
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.SUPABASE_SERVICE_ROLE_KEY
+  ) {
+    try {
+      const { createServiceClient } = await import("@/lib/supabase/server");
+      const supabase = createServiceClient();
+      await supabase.from("contact_logs").insert({
+        centre_id: data.centreId,
+        parent_name: data.parentName,
+        phone: data.phone,
+        // Do not store message body long-term; keep truncated for abuse review only
+        message_preview: data.message.slice(0, 120),
+        expires_at: new Date(
+          Date.now() + 30 * 24 * 60 * 60 * 1000,
+        ).toISOString(),
+      });
+    } catch (err) {
+      console.error("contact log skipped", err);
+    }
+  }
+
+  if (!process.env.RESEND_API_KEY) {
+    // Local/demo: accept without sending
+    if (DEMO_CENTRES.some((c) => c.id === data.centreId)) {
+      console.info("[demo contact]", {
+        to: data.centreEmail,
+        from: data.parentName,
+        phone: data.phone,
+      });
+      return NextResponse.json({ ok: true, demo: true });
+    }
+    return NextResponse.json(
+      { error: "Email service not configured" },
+      { status: 503 },
+    );
+  }
+
+  try {
+    const resend = getResend();
+    await resend.emails.send({
+      from: getContactFromEmail(),
+      to: data.centreEmail,
+      subject: `Νέο μήνυμα γονέα / Parent message — ${data.centreName}`,
+      text: [
+        `Centre: ${data.centreName}`,
+        `Parent name: ${data.parentName}`,
+        `Phone: ${data.phone}`,
+        "",
+        data.message,
+        "",
+        "—",
+        "Sent via Παιδικοί Σταθμοί Κύπρου. Do not reply with child personal data in this thread if avoidable.",
+      ].join("\n"),
+    });
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ error: "send_failed" }, { status: 500 });
+  }
+}
