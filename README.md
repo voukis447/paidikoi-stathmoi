@@ -52,7 +52,8 @@ npm run dev
 
 1. Τρέξε το SQL από `supabase/migrations/001_schema.sql` στο SQL Editor.
 2. Authentication → Email provider ON.
-3. (Προαιρετικά) χρονοδρομολόγησε `select public.purge_expired_contact_logs();` καθημερινά.
+3. Για εύκολο testing: Authentication → Providers → Email → **απενεργοποίησε** “Confirm email”.
+4. (Προαιρετικά) χρονοδρομολόγησε `select public.purge_expired_contact_logs();` καθημερινά.
 
 ## Scripts
 

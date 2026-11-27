@@ -221,3 +221,35 @@ set search_path = public
 as $$
   delete from public.contact_logs where expires_at < now();
 $$;
+
+-- Seed empty menus + subscription row when a centre is created
+create or replace function public.handle_new_centre()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.menus_daily (centre_id) values (new.id)
+  on conflict (centre_id) do nothing;
+
+  insert into public.menus_weekly (centre_id, day)
+  values
+    (new.id, 'monday'),
+    (new.id, 'tuesday'),
+    (new.id, 'wednesday'),
+    (new.id, 'thursday'),
+    (new.id, 'friday')
+  on conflict (centre_id, day) do nothing;
+
+  insert into public.subscriptions (centre_id, status)
+  values (new.id, 'none')
+  on conflict (centre_id) do nothing;
+
+  return new;
+end;
+$$;
+
+create trigger on_centre_created
+  after insert on public.centres
+  for each row execute function public.handle_new_centre();
