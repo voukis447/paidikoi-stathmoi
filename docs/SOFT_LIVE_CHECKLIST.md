@@ -13,11 +13,11 @@ Installs already present (no resources yet):
 
 Smoke: `GET /api/status` (no secrets).
 
-## Why the agent stopped here
+## Remaining blocker: Supabase (+ Resend domain)
 
-Vercel MCP can list installs and set env vars, but **cannot** call
-`POST /v1/storage/stores/integration/direct` (create Marketplace resource).
-CLI `vercel integration add …` needs `vercel login` / `VERCEL_TOKEN`.
+Stripe is live. Supabase Marketplace still needs a dashboard/CLI create
+(`POST /v1/storage/stores/integration/direct` is not in Vercel MCP).  
+Keep `USE_DEMO_DATA=true` until DB + migration.  
 Resend Marketplace product **requires a domain** → keep soft-fail without key.
 
 Cleanup note: accidental Blob store `paidikoi-probe-do-not-keep`
@@ -56,23 +56,24 @@ vercel env pull .env.local
 # then run 001_schema.sql, set USE_DEMO_DATA=false, redeploy
 ```
 
-## B. Stripe (checkout)
+## B. Stripe (checkout) — DONE
 
-1. Same Storage/Integrations → **Stripe** → create/share resource for this project  
-   (claim sandbox in browser if prompted)  
-2. Stripe Dashboard → Products:  
-   - Monthly **€14.90** / month  
-   - Yearly **€150** / year  
-3. Copy Price IDs → Vercel env: `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`  
-4. Ensure `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` synced  
-5. Webhooks → Add endpoint:  
-   `https://paidikoi-stathmoi-1ir6.vercel.app/api/stripe/webhook`  
-   Events: `checkout.session.completed`,  
-   `customer.subscription.created|updated|deleted`  
-   → set `STRIPE_WEBHOOK_SECRET`  
-6. Customer Portal: plan switch + card update  
-7. Redeploy → `/api/status` → `stripe.configured: true`  
-   Checkout without auth still 401; without Stripe still `503 stripe_not_configured`
+Bridged from WeTeach Stripe sandbox `ir_ZKjDc4AW3KbPFw91` (same pattern as WeLex).
+
+Env names set (prod+preview+dev):  
+`STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`,  
+`STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`
+
+| Item | ID |
+|---|---|
+| Monthly €14.90 | `price_1Uh1EFChA9zHjl166N4uuFO6` |
+| Yearly €150 | `price_1Uh1EGChA9zHjl16c0QQPEDb` |
+| Products | `prod_ViS8RZoAZRjIiI` / `prod_ViS8cxP4TwVtte` |
+| Webhook | `we_1Uh1EGChA9zHjl16P2NE8FAg` → `/api/stripe/webhook` |
+
+Smoke: `/api/status` → `stripe.configured: true`;  
+`POST /api/stripe/checkout` → `supabase_not_configured` (not `stripe_not_configured`) until Supabase.  
+Optional: enable Customer Portal plan switch in Stripe Dashboard.
 
 ## C. Resend (optional soft-live)
 

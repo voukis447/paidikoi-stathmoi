@@ -35,12 +35,11 @@ Marketplace installs exist (Supabase / Stripe / Resend) but **no resources yet**
 
 ### Connect (dashboard summary)
 
-1. **Supabase** — Create Database on install → connect project → run `supabase/migrations/001_schema.sql` → `USE_DEMO_DATA=false` → redeploy  
+1. **Supabase** (remaining) — Create Database on install → connect project → run `supabase/migrations/001_schema.sql` → `USE_DEMO_DATA=false` → redeploy  
    App accepts Marketplace aliases (`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`) as well as classic anon/service keys.  
 2. **Resend** — skip until custom domain (product requires domain); keep soft-fail + `onboarding@resend.dev`  
-3. **Stripe** — connect/claim → Prices €14.90/mo + €150/yr → `STRIPE_*` + webhook  
-   Webhook: `https://paidikoi-stathmoi-1ir6.vercel.app/api/stripe/webhook`  
-   Events: `checkout.session.completed`, `customer.subscription.created|updated|deleted`
+3. **Stripe** — **done** (bridged from WeTeach sandbox): prices €14.90/mo + €150/yr + webhook `/api/stripe/webhook`  
+   See `docs/SOFT_LIVE_CHECKLIST.md` for price/webhook IDs.
 
 ## Τι χρειάζομαι από εσένα (API keys)
 
