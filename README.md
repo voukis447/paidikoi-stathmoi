@@ -25,15 +25,20 @@ npm run dev
 ## Production (Vercel `paidikoi-stathmoi-1ir6`)
 
 Live: https://paidikoi-stathmoi-1ir6.vercel.app/el  
+Status: https://paidikoi-stathmoi-1ir6.vercel.app/api/status  
 
 Already set: `NEXT_PUBLIC_APP_URL`, `USE_DEMO_DATA=true`, `CONTACT_FROM_EMAIL`, `CONTACT_NOTIFY_EMAIL`.  
 Contact form soft-fails without Resend (`emailed: false`). Stripe/Checkout returns `503 stripe_not_configured` until keys exist. Domain left for later.
 
-### Connect (dashboard)
+Marketplace installs exist (Supabase / Stripe / Resend) but **no resources yet** — agent cannot provision them without dashboard or `VERCEL_TOKEN` CLI login.  
+**Exact clicks:** see [`docs/SOFT_LIVE_CHECKLIST.md`](docs/SOFT_LIVE_CHECKLIST.md).
 
-1. **Supabase** — Marketplace → connect to this project → set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` → run `supabase/migrations/001_schema.sql` → set `USE_DEMO_DATA=false` → redeploy  
-2. **Resend** — connect → `RESEND_API_KEY` (keep `CONTACT_FROM_EMAIL` until custom domain)  
-3. **Stripe** — connect → Prices €14.90/mo + €150/yr → `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`, `STRIPE_WEBHOOK_SECRET`  
+### Connect (dashboard summary)
+
+1. **Supabase** — Create Database on install → connect project → run `supabase/migrations/001_schema.sql` → `USE_DEMO_DATA=false` → redeploy  
+   App accepts Marketplace aliases (`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`) as well as classic anon/service keys.  
+2. **Resend** — skip until custom domain (product requires domain); keep soft-fail + `onboarding@resend.dev`  
+3. **Stripe** — connect/claim → Prices €14.90/mo + €150/yr → `STRIPE_*` + webhook  
    Webhook: `https://paidikoi-stathmoi-1ir6.vercel.app/api/stripe/webhook`  
    Events: `checkout.session.completed`, `customer.subscription.created|updated|deleted`
 

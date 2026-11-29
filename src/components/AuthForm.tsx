@@ -15,7 +15,9 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!configured) {
-      setError("Supabase is not configured. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.");
+      setError(
+        "Supabase is not configured. Connect Marketplace Supabase (or set NEXT_PUBLIC_SUPABASE_URL + anon/publishable key).",
+      );
       return;
     }
 

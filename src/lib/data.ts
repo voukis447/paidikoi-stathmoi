@@ -1,12 +1,9 @@
 import { DEMO_CENTRES, getPublicCentres } from "@/lib/demo-data";
+import { hasSupabasePublicConfig } from "@/lib/supabase/env";
 import type { Centre, DailyMenu, WeeklyDayMenu } from "@/types";
 
 function useDemo(): boolean {
-  return (
-    process.env.USE_DEMO_DATA === "true" ||
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  );
+  return process.env.USE_DEMO_DATA === "true" || !hasSupabasePublicConfig();
 }
 
 function mapCentreRow(row: Record<string, unknown>): Centre {

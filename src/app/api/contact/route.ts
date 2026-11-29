@@ -58,10 +58,8 @@ export async function POST(request: NextRequest) {
   }
 
   // Optional ephemeral log (auto-expire via DB job / retention)
-  if (
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-    process.env.SUPABASE_SERVICE_ROLE_KEY
-  ) {
+  const { hasSupabaseServiceConfig } = await import("@/lib/supabase/env");
+  if (hasSupabaseServiceConfig()) {
     try {
       const { createServiceClient } = await import("@/lib/supabase/server");
       const supabase = createServiceClient();

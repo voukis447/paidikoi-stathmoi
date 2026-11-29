@@ -12,10 +12,8 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  ) {
+  const { hasSupabasePublicConfig } = await import("@/lib/supabase/env");
+  if (!hasSupabasePublicConfig()) {
     return NextResponse.json(
       {
         error: "Auth is not configured yet",

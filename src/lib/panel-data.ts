@@ -1,4 +1,5 @@
 import { DEMO_CENTRES } from "@/lib/demo-data";
+import { hasSupabasePublicConfig } from "@/lib/supabase/env";
 import type { Centre, PlanInterval, SubscriptionStatus } from "@/types";
 
 export interface PanelPayload {
@@ -10,11 +11,7 @@ export interface PanelPayload {
 }
 
 function useDemo(): boolean {
-  return (
-    process.env.USE_DEMO_DATA === "true" ||
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  );
+  return process.env.USE_DEMO_DATA === "true" || !hasSupabasePublicConfig();
 }
 
 export async function getPanelData(): Promise<PanelPayload | null> {
