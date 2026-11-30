@@ -95,6 +95,13 @@ export async function POST(request: NextRequest) {
     mode: "subscription",
     customer: customerId,
     line_items: [{ price: getPriceId(interval), quantity: 1 }],
+    // Electronic invoices: collect ΑΦΜ/VAT + billing address on every checkout
+    billing_address_collection: "required",
+    tax_id_collection: { enabled: true },
+    customer_update: {
+      address: "auto",
+      name: "auto",
+    },
     subscription_data: {
       trial_period_days: TRIAL_DAYS,
       metadata: {
