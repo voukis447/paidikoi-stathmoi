@@ -50,7 +50,7 @@ export function FoodModal({ centre, onClose }: Props) {
             type="button"
             className={`rounded-full px-4 py-1.5 text-sm font-bold ${
               tab === "today"
-                ? "bg-accent-blue text-[#12324a]"
+                ? "bg-accent-blue text-accent-blue-deep"
                 : "text-muted"
             }`}
             onClick={() => setTab("today")}
@@ -61,7 +61,7 @@ export function FoodModal({ centre, onClose }: Props) {
             type="button"
             className={`rounded-full px-4 py-1.5 text-sm font-bold ${
               tab === "week"
-                ? "bg-accent-pink text-[#4a1f35]"
+                ? "bg-accent-pink text-accent-pink-deep"
                 : "text-muted"
             }`}
             onClick={() => setTab("week")}

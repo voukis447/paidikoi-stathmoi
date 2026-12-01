@@ -34,9 +34,9 @@ export function CentreCard({ centre, index }: Props) {
               {cities(centre.city)}
             </p>
           </div>
-          <p className="font-display text-2xl font-bold text-[#1f4d6b] dark:text-accent-blue">
+          <p className="font-display text-2xl font-semibold text-accent-blue-deep dark:text-accent-blue">
             {centre.price_monthly}
-            <span className="ml-1 text-sm font-semibold text-muted">
+            <span className="ml-1 text-sm font-medium text-ink-muted">
               {t("perMonth")}
             </span>
           </p>

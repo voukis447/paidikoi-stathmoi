@@ -36,7 +36,7 @@ export function Header() {
     <header className="site-header sticky top-0 z-40 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link href="/" className="group min-w-0">
-          <span className="font-display block truncate text-lg font-bold text-[#1f3b52] dark:text-[#f3e9f0] sm:text-xl">
+          <span className="font-display block truncate text-2xl font-semibold text-ink sm:text-3xl">
             {brand("brand")}
           </span>
         </Link>
@@ -44,7 +44,7 @@ export function Header() {
         <nav className="flex flex-shrink-0 items-center gap-2 sm:gap-3">
           <Link
             href="/pricing"
-            className="hidden text-sm font-semibold text-[#2a455c] hover:underline dark:text-[#f0e4ec] sm:inline"
+            className="hidden text-sm font-medium text-ink-muted hover:text-ink hover:underline sm:inline"
           >
             {t("pricing")}
           </Link>
@@ -52,7 +52,7 @@ export function Header() {
             <>
               <Link
                 href="/panel"
-                className="hidden text-sm font-semibold text-[#2a455c] hover:underline dark:text-[#f0e4ec] md:inline"
+                className="hidden text-sm font-medium text-ink-muted hover:text-ink hover:underline md:inline"
               >
                 {t("panel")}
               </Link>
@@ -61,7 +61,7 @@ export function Header() {
           ) : (
             <Link
               href="/login"
-              className="text-sm font-semibold text-[#2a455c] hover:underline dark:text-[#f0e4ec]"
+              className="text-sm font-medium text-ink-muted hover:text-ink hover:underline"
             >
               {t("login")}
             </Link>

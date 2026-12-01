@@ -34,7 +34,7 @@ export default async function PricingPage({
         </article>
 
         <article className="centre-card centre-card-pink relative overflow-hidden rounded-3xl p-6">
-          <span className="absolute right-4 top-4 rounded-full bg-accent-pink px-3 py-1 text-xs font-extrabold text-[#4a1f35]">
+          <span className="absolute right-4 top-4 rounded-full bg-accent-pink px-3 py-1 text-xs font-bold text-accent-pink-deep">
             {t("saveBadge")}
           </span>
           <h2 className="font-display text-2xl font-bold">{t("yearly")}</h2>

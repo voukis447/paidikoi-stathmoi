@@ -24,7 +24,7 @@ export function LanguageSwitcher() {
         onClick={() => switchTo("el")}
         className={`rounded-full px-2.5 py-1 transition ${
           locale === "el"
-            ? "bg-accent-blue text-[#12324a]"
+            ? "bg-accent-blue text-accent-blue-deep"
             : "text-muted hover:text-foreground"
         }`}
       >
@@ -35,7 +35,7 @@ export function LanguageSwitcher() {
         onClick={() => switchTo("en")}
         className={`rounded-full px-2.5 py-1 transition ${
           locale === "en"
-            ? "bg-accent-pink text-[#4a1f35]"
+            ? "bg-accent-pink text-accent-pink-deep"
             : "text-muted hover:text-foreground"
         }`}
       >

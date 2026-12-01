@@ -65,7 +65,7 @@ export default function AdminPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
       <div>
-        <h1 className="font-display text-3xl font-bold text-[#1d3f58]">
+        <h1 className="font-display text-3xl font-semibold text-ink">
           {isEl ? "Admin παιδικών σταθμών" : "Nursery admin"}
         </h1>
         <p className="mt-2 text-sm text-muted">
