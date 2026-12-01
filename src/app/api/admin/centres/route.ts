@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
     const { data, error } = await supabase
       .from("centres")
       .select(
-        "id, name, city, email, phone, free_spots, price_monthly, subscription_status, created_at, owner_id",
+        "id, name, city, email, phone, free_spots, price_monthly, created_at, owner_id, subscriptions(status, plan_interval)",
       )
       .order("created_at", { ascending: false })
       .limit(200);
@@ -27,7 +27,26 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "Could not load centres" }, { status: 500 });
     }
 
-    return NextResponse.json({ centres: data ?? [] });
+    const centres = (data ?? []).map((row) => {
+      const sub = Array.isArray(row.subscriptions)
+        ? row.subscriptions[0]
+        : row.subscriptions;
+      return {
+        id: row.id,
+        name: row.name,
+        city: row.city,
+        email: row.email,
+        phone: row.phone,
+        free_spots: row.free_spots,
+        price_monthly: row.price_monthly,
+        created_at: row.created_at,
+        owner_id: row.owner_id,
+        subscription_status: sub?.status || "none",
+        plan_interval: sub?.plan_interval || null,
+      };
+    });
+
+    return NextResponse.json({ centres });
   } catch (err) {
     console.error("admin centres", err);
     return NextResponse.json({ error: "Admin not configured" }, { status: 503 });
