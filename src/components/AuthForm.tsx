@@ -76,7 +76,9 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
 
   return (
     <form
+      method="post"
       onSubmit={onSubmit}
+      autoComplete="on"
       className="mx-auto w-full max-w-md space-y-4 rounded-3xl border border-card-border bg-card p-6 shadow-[var(--shadow)]"
     >
       <h1 className="font-display text-2xl font-bold">
@@ -94,6 +96,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           {t("centreName")}
           <input
             name="centreName"
+            autoComplete="organization"
             required
             className="focus-ring mt-1 w-full rounded-xl border border-input-border bg-input-bg px-3 py-2.5"
           />
@@ -105,6 +108,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         <input
           name="email"
           type="email"
+          autoComplete="username"
           required
           className="focus-ring mt-1 w-full rounded-xl border border-input-border bg-input-bg px-3 py-2.5"
         />
@@ -115,6 +119,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         <input
           name="password"
           type="password"
+          autoComplete={mode === "login" ? "current-password" : "new-password"}
           required
           minLength={8}
           className="focus-ring mt-1 w-full rounded-xl border border-input-border bg-input-bg px-3 py-2.5"

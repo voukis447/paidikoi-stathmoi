@@ -77,9 +77,22 @@ export default function AdminPage() {
 
       {unlocked ? (
         <div className="space-y-4">
-          <p className="text-sm text-muted">
-            {centres.length} {isEl ? "σταθμοί" : "centres"}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-muted">
+              {centres.length} {isEl ? "σταθμοί" : "centres"}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setUnlocked(false);
+                setCentres([]);
+                setPassword("");
+              }}
+              className="rounded-full border border-card-border px-3 py-1.5 text-sm font-semibold"
+            >
+              {isEl ? "Αποσύνδεση" : "Sign out"}
+            </button>
+          </div>
           {centres.length === 0 ? (
             <p className="rounded-2xl border border-card-border bg-card p-6 text-sm text-muted">
               {isEl ? "Δεν υπάρχουν σταθμοί ακόμα." : "No centres yet."}
@@ -115,13 +128,17 @@ export default function AdminPage() {
         </div>
       ) : (
         <form
+          method="post"
+          autoComplete="on"
           onSubmit={onSubmit}
           className="mx-auto w-full max-w-md space-y-4 rounded-3xl border border-card-border bg-card p-6 shadow-[var(--shadow)]"
         >
           <label className="block text-sm font-semibold">
             Email
             <input
+              name="email"
               type="email"
+              autoComplete="username"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -131,7 +148,9 @@ export default function AdminPage() {
           <label className="block text-sm font-semibold">
             {isEl ? "Κωδικός" : "Password"}
             <input
+              name="password"
               type="password"
+              autoComplete="current-password"
               required
               minLength={8}
               value={password}
