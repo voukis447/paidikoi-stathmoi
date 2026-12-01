@@ -7,14 +7,14 @@
   --muted: #5a7388;
   --card: rgba(255, 255, 255, 0.92);
   --card-border: #d4e6f2;
-  --header-from: rgba(214, 236, 248, 0.92);
-  --header-to: rgba(252, 228, 238, 0.92);
-  --accent-blue: #8ec8ea;
-  --accent-blue-deep: #3d6f91;
-  --accent-pink: #ef9bbc;
+  --header-from: #cfe8f7;
+  --header-to: #f7d7e6;
+  --accent-blue: #7dbde6;
+  --accent-blue-deep: #3a6d8f;
+  --accent-pink: #ef95b8;
   --accent-pink-deep: #9a4f72;
-  --accent-blue-soft: #e7f4fb;
-  --accent-pink-soft: #fceef4;
+  --accent-blue-soft: #dff1fb;
+  --accent-pink-soft: #fce8f1;
   --available: #2f9e6c;
   --full: #e5484d;
   --warning: #c17a1a;
@@ -90,9 +90,9 @@ body {
   color: var(--foreground);
   font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
   background:
-    radial-gradient(ellipse 85% 55% at 6% -10%, #d8ebf5 0%, transparent 58%),
-    radial-gradient(ellipse 75% 50% at 100% -5%, #f8e4ee 0%, transparent 52%),
-    linear-gradient(180deg, #f5f9fc 0%, #eef5fa 42%, #faf3f6 100%);
+    radial-gradient(ellipse 85% 55% at 6% -10%, #c5e4f6 0%, transparent 58%),
+    radial-gradient(ellipse 75% 50% at 100% -5%, #f6d5e5 0%, transparent 52%),
+    linear-gradient(180deg, #f3f8fc 0%, #eaf4fa 42%, #faf0f5 100%);
   background-attachment: fixed;
 }
 
@@ -114,8 +114,8 @@ h3,
 }
 
 .site-header {
-  background: linear-gradient(90deg, var(--header-from), var(--header-to));
-  border-bottom: 1px solid color-mix(in srgb, var(--accent-blue) 35%, var(--accent-pink) 35%);
+  background: linear-gradient(100deg, var(--header-from) 0%, #e8f3fa 48%, var(--header-to) 100%);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-blue) 45%, var(--accent-pink));
   backdrop-filter: blur(10px);
 }
 
