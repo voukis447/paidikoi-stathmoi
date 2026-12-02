@@ -18,7 +18,7 @@ type CentreRow = {
 export default function AdminPage() {
   const locale = useLocale();
   const isEl = locale === "el";
-  const [email, setEmail] = useState("antonisv@akc.ac.cy");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [centres, setCentres] = useState<CentreRow[]>([]);
   const [unlocked, setUnlocked] = useState(false);
