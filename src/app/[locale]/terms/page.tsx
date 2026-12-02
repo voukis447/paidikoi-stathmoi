@@ -71,6 +71,16 @@ export default async function TermsPage({
                 δεδομένα του σταθμού.
               </p>
             </section>
+            <section>
+              <h2 className="font-display text-xl font-bold">
+                6. Δημόσια καταχώρηση
+              </h2>
+              <p className="mt-2">{gdpr("publication")}</p>
+            </section>
+            <section>
+              <h2 className="font-display text-xl font-bold">7. Υπεύθυνος</h2>
+              <p className="mt-2">{gdpr("controller")}</p>
+            </section>
           </>
         ) : (
           <>
@@ -121,15 +131,28 @@ export default async function TermsPage({
                 Stripe subscription is canceled and centre data is erased.
               </p>
             </section>
+            <section>
+              <h2 className="font-display text-xl font-bold">
+                6. Public listing
+              </h2>
+              <p className="mt-2">{gdpr("publication")}</p>
+            </section>
+            <section>
+              <h2 className="font-display text-xl font-bold">7. Operator</h2>
+              <p className="mt-2">{gdpr("controller")}</p>
+            </section>
           </>
         )}
 
         <section id="privacy" className="rounded-2xl border border-card-border bg-card p-5">
           <h2 className="font-display text-xl font-bold">{gdpr("title")}</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li>{gdpr("controller")}</li>
             <li>{gdpr("noChildData")}</li>
             <li>{gdpr("parentCentreOnly")}</li>
             <li>{gdpr("messages")}</li>
+            <li>{gdpr("cookies")}</li>
+            <li>{gdpr("publication")}</li>
           </ul>
         </section>
       </div>

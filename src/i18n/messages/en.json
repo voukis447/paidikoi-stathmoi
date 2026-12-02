@@ -110,7 +110,10 @@
     "register": "Register",
     "noAccount": "New centre?",
     "hasAccount": "Already have an account?",
-    "centreName": "Centre name"
+    "centreName": "Centre name",
+    "acceptTerms": "I agree to the Terms and Privacy Policy, including public listing of the centre after an active subscription or trial.",
+    "acceptTermsRequired": "You must accept the Terms to register.",
+    "termsLink": "Terms"
   },
   "panel": {
     "title": "Centre panel",
@@ -161,11 +164,15 @@
     "title": "Personal data protection",
     "noChildData": "This app never asks for or stores any child details (name, age, photo, allergies, etc.).",
     "parentCentreOnly": "Only the parent and the centre communicate.",
-    "messages": "Contact form messages are sent by email and are not stored permanently. Any temporary logs are deleted after 30 days."
+    "messages": "Contact form messages are sent by email and are not stored permanently. Any temporary logs are deleted after 30 days.",
+    "controller": "Operator: Antonis Voukkalis, Marathonos 15, Paralimni, Cyprus. Phone: +357 96 665 393. Email: antonisv@akc.ac.cy.",
+    "cookies": "Only essential session cookies are used for centre login. No advertising/analytics cookies are used, so a cookie consent banner is not required for the current setup.",
+    "publication": "By registering, the centre agrees that with an active subscription or trial its profile may appear in the public directory."
   },
   "footer": {
     "rights": "© {year} Cyprus Daycare Centres",
     "terms": "Terms and conditions",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "operator": "Operator: Antonis Voukkalis · Marathonos 15, Paralimni · +357 96 665 393 · antonisv@akc.ac.cy"
   }
 }

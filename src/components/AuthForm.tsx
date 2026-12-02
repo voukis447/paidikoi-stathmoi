@@ -10,6 +10,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const configured = hasSupabaseConfig();
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -26,6 +27,11 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     const password = String(form.get("password") || "");
     const centreName = String(form.get("centreName") || "");
 
+    if (mode === "register" && !acceptedTerms) {
+      setError(t("acceptTermsRequired"));
+      return;
+    }
+
     setLoading(true);
     setError("");
 
@@ -37,7 +43,10 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           email,
           password,
           options: {
-            data: { centre_name: centreName },
+            data: {
+              centre_name: centreName,
+              accepted_terms_at: new Date().toISOString(),
+            },
           },
         });
         if (signUpError) throw signUpError;
@@ -126,9 +135,30 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         />
       </label>
 
+      {mode === "register" && (
+        <label className="flex items-start gap-2 text-sm">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={acceptedTerms}
+            onChange={(e) => {
+              setAcceptedTerms(e.target.checked);
+              setError("");
+            }}
+            required
+          />
+          <span>
+            {t("acceptTerms")}{" "}
+            <Link href="/terms" className="font-bold underline">
+              {t("termsLink")}
+            </Link>
+          </span>
+        </label>
+      )}
+
       <button
         type="submit"
-        disabled={loading}
+        disabled={loading || (mode === "register" && !acceptedTerms)}
         className="btn-primary focus-ring w-full rounded-full px-4 py-3 disabled:opacity-60"
       >
         {mode === "login" ? t("login") : t("register")}
