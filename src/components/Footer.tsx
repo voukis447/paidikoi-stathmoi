@@ -31,7 +31,6 @@ export function Footer() {
             </Link>
           </div>
         </div>
-        <p className="text-xs">{t("operator")}</p>
       </div>
     </footer>
   );
