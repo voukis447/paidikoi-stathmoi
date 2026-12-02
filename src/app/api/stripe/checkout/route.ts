@@ -102,6 +102,11 @@ export async function POST(request: NextRequest) {
       address: "auto",
       name: "auto",
     },
+    metadata: {
+      centre_id: centre.id,
+      owner_id: user.id,
+      plan_interval: interval,
+    },
     subscription_data: {
       trial_period_days: TRIAL_DAYS,
       metadata: {

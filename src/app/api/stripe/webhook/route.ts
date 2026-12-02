@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
+import { sendSubscriptionEmail } from "@/lib/resend";
 
 export const runtime = "nodejs";
 
@@ -16,7 +17,7 @@ async function upsertSubscriptionFromStripe(
 
   if (!centreId) {
     console.error("No centre for subscription", subscription.id);
-    return;
+    return null;
   }
 
   const item = subscription.items.data[0];
@@ -40,6 +41,8 @@ async function upsertSubscriptionFromStripe(
     },
     { onConflict: "centre_id" },
   );
+
+  return { centreId, interval };
 }
 
 async function findCentreIdByCustomer(customerId: string) {
@@ -51,6 +54,23 @@ async function findCentreIdByCustomer(customerId: string) {
     .eq("stripe_customer_id", customerId)
     .maybeSingle();
   return data?.centre_id as string | undefined;
+}
+
+async function loadCentre(centreId: string) {
+  const { createServiceClient } = await import("@/lib/supabase/server");
+  const supabase = createServiceClient();
+  const { data } = await supabase
+    .from("centres")
+    .select("id, name, email")
+    .eq("id", centreId)
+    .maybeSingle();
+  return data as { id: string; name: string; email: string } | null;
+}
+
+function formatMoney(amount: number | null | undefined, currency?: string | null) {
+  if (amount == null) return null;
+  const cur = (currency || "eur").toUpperCase();
+  return `${(amount / 100).toFixed(2)} ${cur}`;
 }
 
 export async function POST(request: NextRequest) {
@@ -82,15 +102,62 @@ export async function POST(request: NextRequest) {
     }
     case "checkout.session.completed": {
       const session = event.data.object as Stripe.Checkout.Session;
+      let centreId = session.metadata?.centre_id;
+      let interval = session.metadata?.plan_interval || null;
+
       if (session.subscription) {
         const subscription = await stripe.subscriptions.retrieve(
           String(session.subscription),
         );
-        if (session.metadata?.centre_id) {
-          subscription.metadata.centre_id = session.metadata.centre_id;
+        if (centreId) {
+          subscription.metadata.centre_id = centreId;
         }
-        await upsertSubscriptionFromStripe(subscription);
+        const upserted = await upsertSubscriptionFromStripe(subscription);
+        centreId = centreId || upserted?.centreId;
+        interval = interval || upserted?.interval || null;
       }
+
+      if (centreId) {
+        const centre = await loadCentre(centreId);
+        const to =
+          session.customer_details?.email ||
+          session.customer_email ||
+          centre?.email;
+        await sendSubscriptionEmail({
+          to,
+          centreName: centre?.name,
+          kind: "checkout_started",
+          planInterval: interval,
+        });
+      }
+      break;
+    }
+    case "invoice.paid": {
+      const invoice = event.data.object as Stripe.Invoice;
+      // Skip $0 trial invoices if any — still notify on real charges
+      if ((invoice.amount_paid ?? 0) <= 0) break;
+
+      const customerId =
+        typeof invoice.customer === "string"
+          ? invoice.customer
+          : invoice.customer?.id;
+      const centreId = customerId
+        ? await findCentreIdByCustomer(customerId)
+        : undefined;
+      const centre = centreId ? await loadCentre(centreId) : null;
+      const to = invoice.customer_email || centre?.email;
+      const line = invoice.lines?.data?.[0] as
+        | { price?: { recurring?: { interval?: string } | null } | null }
+        | undefined;
+      const interval = line?.price?.recurring?.interval || null;
+
+      await sendSubscriptionEmail({
+        to,
+        centreName: centre?.name,
+        kind: "payment_success",
+        amountLabel: formatMoney(invoice.amount_paid, invoice.currency),
+        planInterval: interval,
+      });
       break;
     }
     default:
