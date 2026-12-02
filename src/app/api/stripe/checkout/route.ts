@@ -23,10 +23,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (
-    !process.env.STRIPE_PRICE_MONTHLY?.trim() ||
-    !process.env.STRIPE_PRICE_YEARLY?.trim()
-  ) {
+  if (!process.env.STRIPE_PRICE_MONTHLY?.trim()) {
     return NextResponse.json(
       {
         error: "Stripe price ids are not configured",
@@ -47,7 +44,7 @@ export async function POST(request: NextRequest) {
   }
 
   const body = await request.json().catch(() => ({}));
-  const interval = body.interval === "year" ? "year" : "month";
+  const interval = "month";
   const locale = body.locale === "en" ? "en" : "el";
   const origin = request.nextUrl.origin;
 

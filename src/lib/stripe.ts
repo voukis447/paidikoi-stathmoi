@@ -17,18 +17,12 @@ export const PLANS = {
     label: "monthly",
     priceEnv: "STRIPE_PRICE_MONTHLY",
   },
-  year: {
-    amountEur: 150,
-    label: "yearly",
-    priceEnv: "STRIPE_PRICE_YEARLY",
-  },
 } as const;
 
-export function getPriceId(interval: "month" | "year"): string {
-  const envName = PLANS[interval].priceEnv;
-  const priceId = process.env[envName];
+export function getPriceId(interval: "month" | "year" = "month"): string {
+  const priceId = process.env.STRIPE_PRICE_MONTHLY;
   if (!priceId) {
-    throw new Error(`Missing ${envName}`);
+    throw new Error("Missing STRIPE_PRICE_MONTHLY");
   }
   return priceId;
 }

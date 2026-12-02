@@ -20,7 +20,7 @@ export default async function PricingPage({
         <p className="mt-3 text-muted">{t("subtitle")}</p>
       </div>
 
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
+      <div className="mt-8 max-w-md">
         <article className="centre-card centre-card-blue rounded-3xl p-6">
           <h2 className="font-display text-2xl font-bold">{t("monthly")}</h2>
           <p className="mt-3 font-display text-3xl font-bold">
@@ -31,21 +31,6 @@ export default async function PricingPage({
           </p>
           <p className="mt-1 text-sm text-muted">{t("trialDetail")}</p>
           <PricingActions interval="month" label={t("cta")} />
-        </article>
-
-        <article className="centre-card centre-card-pink relative overflow-hidden rounded-3xl p-6">
-          <span className="absolute right-4 top-4 rounded-full bg-accent-pink px-3 py-1 text-xs font-bold text-accent-pink-deep">
-            {t("saveBadge")}
-          </span>
-          <h2 className="font-display text-2xl font-bold">{t("yearly")}</h2>
-          <p className="mt-3 font-display text-3xl font-bold">
-            {t("yearlyPrice")}
-          </p>
-          <p className="mt-3 text-sm font-semibold text-available">
-            {t("trial")}
-          </p>
-          <p className="mt-1 text-sm text-muted">{t("saveDetail")}</p>
-          <PricingActions interval="year" label={t("cta")} />
         </article>
       </div>
 

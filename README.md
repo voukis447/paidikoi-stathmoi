@@ -6,7 +6,7 @@
 
 - Next.js (App Router) + TypeScript + Tailwind
 - Supabase (Postgres + Auth + RLS)
-- Stripe (μηνιαία / ετήσια + 14ήμερη δοκιμή)
+- Stripe (μηνιαία 14,90€ + 14ήμερη δοκιμή)
 - Resend (email φόρμας επικοινωνίας)
 - next-intl (Ελληνικά προεπιλογή, Αγγλικά)
 
@@ -38,7 +38,7 @@ Marketplace installs exist (Supabase / Stripe / Resend) but **no resources yet**
 1. **Supabase** — Create Database on install → connect project → run `supabase/migrations/001_schema.sql` → `USE_DEMO_DATA=false` → redeploy  
    App accepts Marketplace aliases (`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`) as well as classic anon/service keys.  
 2. **Resend** — skip until custom domain (product requires domain); keep soft-fail + `onboarding@resend.dev`  
-3. **Stripe** — connect/claim → Prices €14.90/mo + €150/yr → `STRIPE_*` + webhook  
+3. **Stripe** — connect/claim → Price €14.90/mo → `STRIPE_*` + webhook  
    Webhook: `https://paidikoi-stathmoi-1ir6.vercel.app/api/stripe/webhook`  
    Events: `checkout.session.completed`, `customer.subscription.created|updated|deleted`
 
@@ -53,7 +53,6 @@ Marketplace installs exist (Supabase / Stripe / Resend) but **no resources yet**
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | ίδιο | (προαιρετικό για μελλοντικά Elements) |
 | `STRIPE_WEBHOOK_SECRET` | Stripe → Webhooks | Ενημέρωση συνδρομής |
 | `STRIPE_PRICE_MONTHLY` | Stripe Price ID για 14,90€/μήνα | Μηνιαία συνδρομή |
-| `STRIPE_PRICE_YEARLY` | Stripe Price ID για 150€/έτος | Ετήσια συνδρομή |
 | `RESEND_API_KEY` | Resend dashboard | Email στη φόρμα |
 | `CONTACT_FROM_EMAIL` | verified domain στο Resend | Από ποιον στέλνονται τα emails |
 | `CONTACT_NOTIFY_EMAIL` | το email σου | Προαιρετικό BCC |
@@ -61,13 +60,11 @@ Marketplace installs exist (Supabase / Stripe / Resend) but **no resources yet**
 
 ### Stripe setup (μία φορά)
 
-1. Δημιούργησε Products:
-   - Monthly: €14.90 / month
-   - Yearly: €150 / year
-2. Αντίγραψε τα Price IDs στα `STRIPE_PRICE_*`.
+1. Δημιούργησε Product με μηνιαία τιμή €14.90 / month.
+2. Αντίγραψε το Price ID στο `STRIPE_PRICE_MONTHLY`.
 3. Webhook endpoint: `https://<domain>/api/stripe/webhook`
-   Events: `checkout.session.completed`, `customer.subscription.created|updated|deleted`
-4. Customer Portal: ενεργοποίησε αλλαγή πλάνου (μηνιαίο ↔ ετήσιο) και ενημέρωση κάρτας.
+   Events: `checkout.session.completed`, `invoice.paid`, `customer.subscription.created|updated|deleted`
+4. Customer Portal: ενεργοποίησε ενημέρωση κάρτας / ακύρωση.
 
 ### Supabase setup
 

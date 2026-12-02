@@ -13,7 +13,6 @@ export async function GET() {
   const stripe =
     Boolean(process.env.STRIPE_SECRET_KEY?.trim()) &&
     Boolean(process.env.STRIPE_PRICE_MONTHLY?.trim()) &&
-    Boolean(process.env.STRIPE_PRICE_YEARLY?.trim()) &&
     Boolean(process.env.STRIPE_WEBHOOK_SECRET?.trim());
   const resend = Boolean(process.env.RESEND_API_KEY?.trim());
   const demoForced = process.env.USE_DEMO_DATA === "true";

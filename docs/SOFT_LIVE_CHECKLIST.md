@@ -63,7 +63,7 @@ vercel env pull .env.local
 2. Stripe Dashboard → Products:  
    - Monthly **€14.90** / month  
    - Yearly **€150** / year  
-3. Copy Price IDs → Vercel env: `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`  
+3. Copy Price ID → Vercel env: `STRIPE_PRICE_MONTHLY` (€14.90/month)  
 4. Ensure `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` synced  
 5. Webhooks → Add endpoint:  
    `https://paidikoi-stathmoi-1ir6.vercel.app/api/stripe/webhook`  

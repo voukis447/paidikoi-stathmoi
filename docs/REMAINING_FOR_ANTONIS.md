@@ -6,7 +6,7 @@ Status: https://paidikoi-stathmoi-1ir6.vercel.app/api/status
 ## Already done by agent (2026-11-29)
 
 - Stripe **Live** keys on Vercel project `paidikoi-stathmoi-1ir6`
-- Live prices: Monthly **€14.90** / Yearly **€150**
+- Live price: Monthly **€14.90**
 - Live webhook: `https://paidikoi-stathmoi-1ir6.vercel.app/api/stripe/webhook`
 - `RESEND_API_KEY` set (shared Resend account; sender still `CONTACT_FROM_EMAIL` = onboarding@resend.dev until own domain)
 - Production redeploy after env updates
