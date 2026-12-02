@@ -52,7 +52,35 @@ export default async function TermsPage({
             </section>
             <section>
               <h2 className="font-display text-xl font-bold">
-                4. Περιεχόμενο σταθμών
+                4. Ακύρωση, υπαναχώρηση και επιστροφές
+              </h2>
+              <p className="mt-2">
+                Μπορείτε να ακυρώσετε τη συνδρομή ανά πάσα στιγμή από το Stripe
+                Customer Portal στο πάνελ του σταθμού. Η ακύρωση σταματά τις
+                μελλοντικές χρεώσεις· η πρόσβαση/εμφάνιση στη δημόσια λίστα
+                συνεχίζεται μέχρι το τέλος της ήδη πληρωμένης περιόδου (ή της
+                δοκιμής). Κατά τη δωρεάν δοκιμή δεν υπάρχει χρέωση· αν
+                ακυρώσετε πριν τη λήξη της δοκιμής, δεν θα χρεωθείτε.
+              </p>
+              <p className="mt-2">
+                Αν είστε καταναλωτής στην ΕΕ/Κύπρο, έχετε δικαίωμα υπαναχώρησης
+                εντός 14 ημερών από τη σύναψη της σύμβασης συνδρομής, με πλήρη
+                επιστροφή χρημάτων για πληρωμές που έγιναν εντός αυτού του
+                διαστήματος, σύμφωνα με την ενωσιακή και κυπριακή νομοθεσία
+                προστασίας καταναλωτή. Για άσκηση του δικαιώματος, ακυρώστε από
+                το Customer Portal ή επικοινωνήστε στο email που αναφέρεται στην
+                ενότητα Υπεύθυνος / απορρήτου. Μετά την έναρξη παροχής της
+                υπηρεσίας κατόπιν ρητής συγκατάθεσης και παραίτησης από το
+                δικαίωμα υπαναχώρησης για άμεση ψηφιακή υπηρεσία, ενδέχεται να
+                ισχύουν οι σχετικές εξαιρέσεις του νόμου· διαφορετικά, το
+                14ήμερο δικαίωμα παραμένει. Επιστροφές διεκπεραιώνονται μέσω
+                Stripe στον ίδιο τρόπο πληρωμής, συνήθως εντός 14 ημερών από το
+                αίτημα.
+              </p>
+            </section>
+            <section>
+              <h2 className="font-display text-xl font-bold">
+                5. Περιεχόμενο σταθμών
               </h2>
               <p className="mt-2">
                 Κάθε σταθμός είναι υπεύθυνος για την ακρίβεια των στοιχείων που
@@ -63,7 +91,7 @@ export default async function TermsPage({
             </section>
             <section>
               <h2 className="font-display text-xl font-bold">
-                5. Διαγραφή λογαριασμού
+                6. Διαγραφή λογαριασμού
               </h2>
               <p className="mt-2">
                 Ο σταθμός μπορεί να διαγράψει οριστικά τον λογαριασμό του από το
@@ -73,12 +101,12 @@ export default async function TermsPage({
             </section>
             <section>
               <h2 className="font-display text-xl font-bold">
-                6. Δημόσια καταχώρηση
+                7. Δημόσια καταχώρηση
               </h2>
               <p className="mt-2">{gdpr("publication")}</p>
             </section>
             <section>
-              <h2 className="font-display text-xl font-bold">7. Υπεύθυνος</h2>
+              <h2 className="font-display text-xl font-bold">8. Υπεύθυνος</h2>
               <p className="mt-2">{gdpr("controller")}</p>
             </section>
           </>
@@ -113,7 +141,33 @@ export default async function TermsPage({
             </section>
             <section>
               <h2 className="font-display text-xl font-bold">
-                4. Centre content
+                4. Cancellation, withdrawal and refunds
+              </h2>
+              <p className="mt-2">
+                You may cancel your subscription at any time from the Stripe
+                Customer Portal in the centre panel. Cancellation stops future
+                charges; public listing continues until the end of the already
+                paid period (or the trial). During the free trial there is no
+                charge; if you cancel before the trial ends, you will not be
+                billed.
+              </p>
+              <p className="mt-2">
+                If you are a consumer in the EU/Cyprus, you have a right of
+                withdrawal within 14 days of concluding the subscription
+                contract, with a full refund of payments made in that period,
+                under EU and Cypriot consumer protection law. To exercise this
+                right, cancel via the Customer Portal or contact the email in
+                the Operator / privacy section. After service has begun with
+                your express consent and waiver of withdrawal for immediate
+                digital service, the statutory exceptions may apply; otherwise
+                the 14-day right remains. Refunds are processed via Stripe to
+                the original payment method, usually within 14 days of the
+                request.
+              </p>
+            </section>
+            <section>
+              <h2 className="font-display text-xl font-bold">
+                5. Centre content
               </h2>
               <p className="mt-2">
                 Each centre is responsible for the accuracy of published details
@@ -124,7 +178,7 @@ export default async function TermsPage({
             </section>
             <section>
               <h2 className="font-display text-xl font-bold">
-                5. Account deletion
+                6. Account deletion
               </h2>
               <p className="mt-2">
                 A centre may permanently delete its account from the panel. The
@@ -133,12 +187,12 @@ export default async function TermsPage({
             </section>
             <section>
               <h2 className="font-display text-xl font-bold">
-                6. Public listing
+                7. Public listing
               </h2>
               <p className="mt-2">{gdpr("publication")}</p>
             </section>
             <section>
-              <h2 className="font-display text-xl font-bold">7. Operator</h2>
+              <h2 className="font-display text-xl font-bold">8. Operator</h2>
               <p className="mt-2">{gdpr("controller")}</p>
             </section>
           </>
