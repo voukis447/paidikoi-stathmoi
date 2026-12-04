@@ -44,10 +44,11 @@ export default async function TermsPage({
                 3. Συνδρομές σταθμών
               </h2>
               <p className="mt-2">
-                Διατίθεται μηνιαία συνδρομή 14,90€, με 14 ημέρες δωρεάν δοκιμή.
-                Χωρίς ενεργή συνδρομή ή δοκιμή ο σταθμός δεν εμφανίζεται στη
-                δημόσια λίστα. Η διαχείριση πληρωμών γίνεται μέσω Stripe Customer
-                Portal.
+                Διατίθεται μηνιαία συνδρομή 14,90€. Προσφορά έναρξης: οι πρώτοι
+                10 σταθμοί παίρνουν 3 μήνες δωρεάν· μετά ισχύει 14ήμερη δωρεάν
+                δοκιμή. Χωρίς ενεργή συνδρομή ή δοκιμή ο σταθμός δεν εμφανίζεται
+                στη δημόσια λίστα. Η διαχείριση πληρωμών γίνεται μέσω Stripe
+                Customer Portal.
               </p>
             </section>
             <section>
@@ -133,10 +134,11 @@ export default async function TermsPage({
                 3. Centre subscriptions
               </h2>
               <p className="mt-2">
-                A monthly subscription of €14.90 is available, with a 14-day free
-                trial. Without an active subscription or trial, a centre is hidden
-                from the public list. Billing is managed through the Stripe
-                Customer Portal.
+                A monthly subscription of €14.90 is available. Launch offer: the
+                first 10 centres get 3 months free; afterwards new subscriptions
+                include a 14-day free trial. Without an active subscription or
+                trial, a centre is hidden from the public list. Billing is
+                managed through the Stripe Customer Portal.
               </p>
             </section>
             <section>

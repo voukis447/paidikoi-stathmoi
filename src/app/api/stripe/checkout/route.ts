@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getPriceId, getStripe, TRIAL_DAYS } from "@/lib/stripe";
+import {
+  FOUNDING_TRIAL_DAYS,
+  getPriceId,
+  getStripe,
+  resolveTrialDays,
+  TRIAL_DAYS,
+} from "@/lib/stripe";
 
 export async function POST(request: NextRequest) {
   if (!process.env.STRIPE_SECRET_KEY) {
@@ -88,10 +94,14 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const priceId = getPriceId(interval);
+  const trialDays = await resolveTrialDays(stripe, priceId);
+  const foundingPromo = trialDays === FOUNDING_TRIAL_DAYS;
+
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     customer: customerId,
-    line_items: [{ price: getPriceId(interval), quantity: 1 }],
+    line_items: [{ price: priceId, quantity: 1 }],
     // Electronic invoices: collect ΑΦΜ/VAT + billing address on every checkout
     billing_address_collection: "required",
     tax_id_collection: { enabled: true },
@@ -103,13 +113,17 @@ export async function POST(request: NextRequest) {
       centre_id: centre.id,
       owner_id: user.id,
       plan_interval: interval,
+      founding_promo: foundingPromo ? "1" : "0",
+      trial_days: String(trialDays),
     },
     subscription_data: {
-      trial_period_days: TRIAL_DAYS,
+      trial_period_days: trialDays,
       metadata: {
         centre_id: centre.id,
         owner_id: user.id,
         plan_interval: interval,
+        founding_promo: foundingPromo ? "1" : "0",
+        trial_days: String(trialDays),
       },
     },
     success_url: `${origin}/${locale}/panel/subscription?checkout=success`,
@@ -117,5 +131,9 @@ export async function POST(request: NextRequest) {
     allow_promotion_codes: true,
   });
 
-  return NextResponse.json({ url: session.url });
+  return NextResponse.json({
+    url: session.url,
+    trialDays,
+    defaultTrialDays: TRIAL_DAYS,
+  });
 }
