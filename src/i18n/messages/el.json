@@ -110,6 +110,8 @@
     "password": "Κωδικός",
     "login": "Είσοδος",
     "register": "Εγγραφή",
+    "googleContinue": "Συνέχεια με Google",
+    "orEmail": "ή με email",
     "noAccount": "Νέος σταθμός;",
     "hasAccount": "Έχετε ήδη λογαριασμό;",
     "centreName": "Όνομα σταθμού",

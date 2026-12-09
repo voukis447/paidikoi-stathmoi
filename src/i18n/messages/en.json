@@ -110,6 +110,8 @@
     "password": "Password",
     "login": "Log in",
     "register": "Register",
+    "googleContinue": "Continue with Google",
+    "orEmail": "or with email",
     "noAccount": "New centre?",
     "hasAccount": "Already have an account?",
     "centreName": "Centre name",
