@@ -77,13 +77,15 @@
     "parentName": "Parent name",
     "phone": "Phone",
     "message": "Message",
+    "allergies": "Allergies / dietary notes (optional)",
+    "allergiesPlaceholder": "e.g. milk or nut allergy — no child's name",
     "send": "Send",
     "sending": "Sending…",
     "success": "Your message was sent to the centre.",
     "error": "Something went wrong. Try again or call the centre.",
     "rateLimited": "Too many requests. Please wait and try again.",
-    "warning": "Do not write children's names or any child details. This app never asks for or stores child data.",
-    "privacyNote": "The message is emailed to the centre and is not stored permanently in the database."
+    "warning": "Do not write children's names. You may note allergies or dietary needs without a name.",
+    "privacyNote": "The message and allergy notes are emailed to the centre and are not stored permanently in the database."
   },
   "pricing": {
     "title": "Subscription for daycare centres",
@@ -96,8 +98,8 @@
     "featuresTitle": "What's included",
     "features": [
       "Listing on the public directory",
-      "Update price, spots and menus",
-      "Parent contact form",
+      "Update price, spots and meal menus",
+      "Parent contact form — optional allergies",
       "Billing managed via Stripe"
     ]
   },

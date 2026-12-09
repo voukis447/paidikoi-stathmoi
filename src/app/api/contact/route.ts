@@ -11,11 +11,13 @@ const schema = z.object({
   parentName: z.string().trim().min(2).max(80),
   phone: z.string().trim().min(5).max(30),
   message: z.string().trim().min(5).max(2000),
+  allergies: z.string().trim().max(500).optional(),
   website: z.string().optional(), // honeypot
 });
 
+/** Block child names / identity — allergies alone are allowed in the optional field. */
 const CHILD_HINT =
-  /\b(παιδί|παιδιού|παιδιών|γιος|κόρη|αγόρι|κορίτσι|αλλεργ|child|son|daughter|boy|girl|allerg)/i;
+  /\b(παιδί|παιδιού|παιδιών|γιος|κόρη|αγόρι|κορίτσι|child|son|daughter|boy|girl)\b/i;
 
 export async function POST(request: NextRequest) {
   const ip =
@@ -47,11 +49,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  if (CHILD_HINT.test(data.message) || CHILD_HINT.test(data.parentName)) {
+  const allergyText = data.allergies?.trim() || "";
+  if (
+    CHILD_HINT.test(data.message) ||
+    CHILD_HINT.test(data.parentName) ||
+    (allergyText && CHILD_HINT.test(allergyText))
+  ) {
     return NextResponse.json(
       {
         error:
-          "Please do not include children's names or details in the message.",
+          "Please do not include children's names in the message or allergies field.",
       },
       { status: 400 },
     );
@@ -101,9 +108,12 @@ export async function POST(request: NextRequest) {
         `Phone: ${data.phone}`,
         "",
         data.message,
+        ...(allergyText
+          ? ["", `Allergies / dietary notes (no child names): ${allergyText}`]
+          : []),
         "",
         "—",
-        "Sent via Παιδικοί Σταθμοί Κύπρου. Do not reply with child personal data in this thread if avoidable.",
+        "Sent via Παιδικοί Σταθμοί Κύπρου. Do not store child names; allergies are parent-provided notes only.",
       ].join("\n"),
     });
     return NextResponse.json({ ok: true, emailed: true });

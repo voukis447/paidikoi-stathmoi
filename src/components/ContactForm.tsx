@@ -36,6 +36,7 @@ export function ContactForm({ centre, onClose }: Props) {
           parentName: formData.get("parentName"),
           phone: formData.get("phone"),
           message: formData.get("message"),
+          allergies: formData.get("allergies") || "",
           website: formData.get("website"),
         }),
       });
@@ -136,6 +137,17 @@ export function ContactForm({ centre, onClose }: Props) {
               name="message"
               rows={4}
               maxLength={2000}
+              className="focus-ring mt-1 w-full rounded-xl border border-input-border bg-input-bg px-3 py-2.5"
+            />
+          </label>
+
+          <label className="block text-sm font-semibold">
+            {t("allergies")}
+            <textarea
+              name="allergies"
+              rows={2}
+              maxLength={500}
+              placeholder={t("allergiesPlaceholder")}
               className="focus-ring mt-1 w-full rounded-xl border border-input-border bg-input-bg px-3 py-2.5"
             />
           </label>
