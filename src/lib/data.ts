@@ -74,8 +74,8 @@ export async function fetchPublicCentres(): Promise<Centre[]> {
       .in("subscriptions.status", ["active", "trialing"]);
 
     if (error || !data) {
-      console.error("Supabase centres fetch failed, using demo:", error);
-      return getPublicCentres(DEMO_CENTRES);
+      console.error("Supabase centres fetch failed:", error);
+      return [];
     }
 
     return data.map((row) => {
@@ -89,7 +89,7 @@ export async function fetchPublicCentres(): Promise<Centre[]> {
     });
   } catch (err) {
     console.error(err);
-    return getPublicCentres(DEMO_CENTRES);
+    return [];
   }
 }
 
@@ -123,6 +123,6 @@ export async function fetchCentreById(id: string): Promise<Centre | null> {
       subscription_status: sub?.status || "none",
     });
   } catch {
-    return DEMO_CENTRES.find((c) => c.id === id) || null;
+    return null;
   }
 }

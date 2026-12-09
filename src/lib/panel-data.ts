@@ -1,4 +1,3 @@
-import { DEMO_CENTRES } from "@/lib/demo-data";
 import { hasSupabasePublicConfig } from "@/lib/supabase/env";
 import type { Centre, PlanInterval, SubscriptionStatus } from "@/types";
 
@@ -16,16 +15,7 @@ function useDemo(): boolean {
 
 export async function getPanelData(): Promise<PanelPayload | null> {
   if (useDemo()) {
-    const centre = DEMO_CENTRES[0];
-    return {
-      centre,
-      status: "trialing",
-      nextBillingDate: new Date(
-        Date.now() + 14 * 24 * 60 * 60 * 1000,
-      ).toISOString(),
-      planInterval: "month",
-      demo: true,
-    };
+    return null;
   }
 
   const { createClient } = await import("@/lib/supabase/server");

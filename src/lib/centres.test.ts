@@ -1,6 +1,76 @@
 import { describe, expect, it } from "vitest";
 import { filterAndSortCentres } from "@/lib/centres";
-import { DEMO_CENTRES, isPubliclyVisible } from "@/lib/demo-data";
+import { isPubliclyVisible } from "@/lib/demo-data";
+import type { Centre } from "@/types";
+
+const FIXTURE_CENTRES: Centre[] = [
+  {
+    id: "c1",
+    name: "Alpha",
+    city: "nicosia",
+    age_group_el: "1-3",
+    age_group_en: "1-3",
+    hours: "08:00-16:00",
+    price_monthly: 300,
+    free_spots: 4,
+    phone: "+35722000001",
+    email: "a@example.com",
+    food_source: "cooked_on_site",
+    subscription_status: "active",
+    daily_menu: {
+      breakfast: "",
+      snack_morning: "",
+      lunch: "",
+      snack_afternoon: "",
+      drinks: "",
+    },
+    weekly_menu: [],
+  },
+  {
+    id: "c2",
+    name: "Beta",
+    city: "limassol",
+    age_group_el: "2-5",
+    age_group_en: "2-5",
+    hours: "08:00-16:00",
+    price_monthly: 250,
+    free_spots: 0,
+    phone: "+35725000002",
+    email: "b@example.com",
+    food_source: "catering",
+    subscription_status: "active",
+    daily_menu: {
+      breakfast: "",
+      snack_morning: "",
+      lunch: "",
+      snack_afternoon: "",
+      drinks: "",
+    },
+    weekly_menu: [],
+  },
+  {
+    id: "c3",
+    name: "Gamma",
+    city: "nicosia",
+    age_group_el: "1-4",
+    age_group_en: "1-4",
+    hours: "07:30-17:00",
+    price_monthly: 280,
+    free_spots: 2,
+    phone: "+35722000003",
+    email: "c@example.com",
+    food_source: "cooked_on_site",
+    subscription_status: "trialing",
+    daily_menu: {
+      breakfast: "",
+      snack_morning: "",
+      lunch: "",
+      snack_afternoon: "",
+      drinks: "",
+    },
+    weekly_menu: [],
+  },
+];
 
 describe("isPubliclyVisible", () => {
   it("allows active and trialing only", () => {
@@ -14,7 +84,7 @@ describe("isPubliclyVisible", () => {
 describe("filterAndSortCentres", () => {
   it("filters by city and availability", () => {
     const result = filterAndSortCentres(
-      DEMO_CENTRES,
+      FIXTURE_CENTRES,
       {
         city: "nicosia",
         ageQuery: "",
@@ -29,7 +99,7 @@ describe("filterAndSortCentres", () => {
 
   it("sorts by free spots descending", () => {
     const result = filterAndSortCentres(
-      DEMO_CENTRES,
+      FIXTURE_CENTRES,
       {
         city: "all",
         ageQuery: "",
@@ -47,7 +117,7 @@ describe("filterAndSortCentres", () => {
 
   it("sorts cheapest first", () => {
     const result = filterAndSortCentres(
-      DEMO_CENTRES,
+      FIXTURE_CENTRES,
       {
         city: "all",
         ageQuery: "",

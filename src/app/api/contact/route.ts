@@ -2,8 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { rateLimit } from "@/lib/rate-limit";
 import { getContactFromEmail, getResend } from "@/lib/resend";
-import { DEMO_CENTRES } from "@/lib/demo-data";
-
 const schema = z.object({
   centreId: z.string().min(1).max(80),
   centreName: z.string().min(1).max(120),
@@ -89,7 +87,6 @@ export async function POST(request: NextRequest) {
   if (!process.env.RESEND_API_KEY) {
     console.info("[contact] RESEND_API_KEY unset — accepting without email", {
       centreId: data.centreId,
-      demo: DEMO_CENTRES.some((c) => c.id === data.centreId),
     });
     return NextResponse.json({ ok: true, emailed: false });
   }
