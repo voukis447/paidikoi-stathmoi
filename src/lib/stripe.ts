@@ -29,9 +29,9 @@ export function getPriceId(interval: "month" | "year" = "month"): string {
 
 /** Default trial after founding promo slots are filled. */
 export const TRIAL_DAYS = 14;
-/** Founding promo length (~3 months). */
-export const FOUNDING_TRIAL_DAYS = 90;
-/** First N centres get the founding 3-month trial. */
+/** Founding promo length (~2 months). */
+export const FOUNDING_TRIAL_DAYS = 60;
+/** First N centres get the founding 2-month trial. */
 export const FOUNDING_SLOTS = 10;
 
 /**
@@ -57,7 +57,7 @@ export async function countSubscriptionsForPrice(
   return count;
 }
 
-/** 90 days for first FOUNDING_SLOTS; otherwise 14-day trial. */
+/** 60 days for first FOUNDING_SLOTS; otherwise 14-day trial. */
 export async function resolveTrialDays(
   stripe: Stripe,
   priceId: string,
