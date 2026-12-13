@@ -5,6 +5,7 @@ import {
   getSupabaseAnonKey,
   getSupabaseUrl,
 } from "@/lib/supabase/env";
+import { notifyOwnerOfRegistration } from "@/lib/resend";
 
 function safeNextPath(next: string | null): string {
   if (!next || !next.startsWith("/") || next.startsWith("//")) {
@@ -18,14 +19,14 @@ async function ensureCentreForUser(opts: {
   userId: string;
   email: string;
   centreName?: string | null;
-}) {
+}): Promise<"created" | "existing"> {
   const { data: existing } = await opts.supabase
     .from("centres")
     .select("id")
     .eq("owner_id", opts.userId)
     .maybeSingle();
 
-  if (existing) return;
+  if (existing) return "existing";
 
   const name =
     (opts.centreName && opts.centreName.trim()) ||
@@ -45,6 +46,7 @@ async function ensureCentreForUser(opts: {
     email: opts.email,
     food_source: "cooked_on_site",
   });
+  return "created";
 }
 
 export async function GET(request: NextRequest) {
@@ -99,12 +101,23 @@ export async function GET(request: NextRequest) {
   }
 
   const email = data.user.email || "";
-  await ensureCentreForUser({
+  const created = await ensureCentreForUser({
     supabase,
     userId: data.user.id,
     email,
     centreName,
   });
+
+  if (created === "created") {
+    void notifyOwnerOfRegistration({
+      centreName:
+        (centreName && centreName.trim()) ||
+        email.split("@")[0] ||
+        "New centre",
+      email,
+      source: "google_oauth",
+    }).catch((err) => console.error("[auth/callback] owner-notify", err));
+  }
 
   return redirectResponse;
 }
