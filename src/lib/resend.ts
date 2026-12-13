@@ -12,6 +12,62 @@ export function getContactFromEmail(): string {
   return process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
 }
 
+export function getOwnerNotifyEmail(): string {
+  return (
+    process.env.CONTACT_NOTIFY_EMAIL?.trim() ||
+    process.env.ADMIN_EMAIL?.trim() ||
+    ""
+  );
+}
+
+/** Soft-fail email to owner for every new centre registration. */
+export async function notifyOwnerOfRegistration(opts: {
+  centreName?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  source?: string | null;
+}): Promise<{ ok: boolean; skipped?: boolean }> {
+  if (!process.env.RESEND_API_KEY) {
+    console.info("[owner-notify] RESEND_API_KEY unset — skipping");
+    return { ok: false, skipped: true };
+  }
+  const to = getOwnerNotifyEmail();
+  if (!to) {
+    console.info("[owner-notify] no CONTACT_NOTIFY_EMAIL / ADMIN_EMAIL — skip");
+    return { ok: false, skipped: true };
+  }
+
+  const centre = opts.centreName?.trim() || "Νέος σταθμός";
+  const email = opts.email?.trim() || "—";
+  const phone = opts.phone?.trim() || "—";
+  const source = opts.source?.trim() || "register";
+
+  try {
+    const resend = getResend();
+    await resend.emails.send({
+      from: getContactFromEmail(),
+      to,
+      subject: `Pediki: νέα εγγραφή σταθμού — ${centre}`,
+      text: [
+        "Νέα εγγραφή παιδικού σταθμού.",
+        "",
+        `Όνομα σταθμού: ${centre}`,
+        `Email: ${email}`,
+        `Τηλέφωνο: ${phone}`,
+        `Πηγή: ${source}`,
+        "",
+        "Admin: https://pedikistathmi.org/el/admin",
+        "—",
+        "Παιδικοί Σταθμοί Κύπρου",
+      ].join("\n"),
+    });
+    return { ok: true };
+  } catch (err) {
+    console.error("[owner-notify] send failed", err);
+    return { ok: false };
+  }
+}
+
 type PaymentEmailKind = "checkout_started" | "payment_success";
 
 /**
