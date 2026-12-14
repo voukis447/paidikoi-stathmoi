@@ -116,6 +116,16 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             email,
             food_source: "cooked_on_site",
           });
+          // Soft-fail owner email — never block signup UX.
+          void fetch("/api/notify/registration", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              centreName: name || "New centre",
+              email,
+              source: "email_register",
+            }),
+          }).catch(() => {});
         }
       } else {
         const { error: signInError } = await supabase.auth.signInWithPassword({
